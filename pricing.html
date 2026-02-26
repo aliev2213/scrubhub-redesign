@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="provider">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Plans — ScrubHub PRO</title>
+    <meta name="description"
+        content="Choose the right ScrubHub PRO plan for your practice. Transparent pricing, no hidden fees, cancel anytime.">
+    <link rel="stylesheet" href="css/pro.css">
+</head>
+
+<body>
+
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-brand">
+            <svg class="caduceus-logo" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg">
+                <line x1="12" y1="2" x2="12" y2="34" />
+                <path d="M12,6 C8,3 2,4 0,1 C5,2 9,4 12,6" />
+                <path d="M12,9 C7,6 1,7 -1,4 C4,5 8,7 12,9" />
+                <path d="M12,6 C16,3 22,4 24,1 C19,2 15,4 12,6" />
+                <path d="M12,9 C17,6 23,7 25,4 C20,5 16,7 12,9" />
+                <circle cx="12" cy="2" r="2" />
+                <path d="M12,11 C6,14 6,19 12,22 C18,25 18,30 12,33" />
+                <path d="M12,11 C18,14 18,19 12,22 C6,25 6,30 12,33" />
+                <line x1="8" y1="18" x2="16" y2="18" />
+                <line x1="8" y1="26" x2="16" y2="26" />
+            </svg>
+            <span class="brand-name">Scrub<span class="brand-blue">Hub</span></span>
+            <span class="brand-badge">PRO</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="housing.html" class="nav-link">Practitioner Housing</a></li>
+            <li><a href="clinical.html" class="nav-link">Clinical Suites</a></li>
+            <li><a href="staffing.html" class="nav-link">Staffing Opportunities</a></li>
+            <li><a href="map.html" class="nav-link">Facility Map</a></li>
+            <li><a href="pricing.html" class="nav-link active">Membership Plans</a></li>
+        </ul>
+        <div class="nav-actions">
+            
+            <button class="btn-mia" id="miaBtn"><span class="mia-dot"></span> Ask MIA</button>
+            <button class="btn-access" onclick="document.getElementById('bookingModal').classList.add('open')">Book a
+                Space</button>
+        </div>
+    </nav>
+
+    <div style="margin-top: var(--nav-h);">
+        <div class="page-header">
+            <div class="page-breadcrumb">
+                <a href="index.html">Dashboard</a>
+                <span class="page-breadcrumb-sep">›</span>
+                <span>Membership Plans</span>
+            </div>
+            <h1 class="page-h1">Membership Plans</h1>
+            <p class="page-sub">Simple, transparent pricing. No hidden fees. Cancel or upgrade anytime. Choose the plan
+                that fits your practice.</p>
+        </div>
+
+        <div class="page-body">
+            <!-- Pricing Cards — injected by pro.js into #pricingGrid -->
+            <div class="pricing-toggle" id="pricingToggle">
+                <button class="pricing-tab active" data-tab="practitioner">Individual Practitioner</button>
+                <button class="pricing-tab" data-tab="institution">Institution / Clinic</button>
+            </div>
+            <div class="pricing-grid" id="pricingGrid">
+                <!-- Injected by pro.js -->
+            </div>
+
+            <!-- FAQ -->
+            <div style="margin-top:80px;">
+                <h2 style="font-size:1.4rem;font-weight:700;color:var(--text-primary);margin-bottom:8px;">Frequently
+                    Asked Questions</h2>
+                <p style="font-size:.88rem;color:var(--text-muted);margin-bottom:32px;">Everything you need to know
+                    before getting started.</p>
+                <div class="faq-list" id="faqList">
+                    <!-- Injected by pro.js -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-brand">Scrub<span>Hub</span> PRO</div>
+        <div class="footer-legal">PIPEDA COMPLIANT · PHIPA COMPLIANT · © 2026 SCRUBHUB INC.</div>
+    </footer>
+
+    <button class="mia-fab" id="miaFab" aria-label="Chat with MIA">
+        <svg viewBox="0 0 24 24">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        <span class="mia-notif">3</span>
+    </button>
+    <div class="mia-panel" id="miaPanel">
+        <div class="mia-header">
+            <div class="mia-head-info">
+                <div class="mia-avatar">M</div>
+                <div>
+                    <div class="mia-name">MIA — Medical Assistant</div>
+                    <div class="mia-status">● Available</div>
+                </div>
+            </div><button class="mia-close" id="miaClose">✕</button>
+        </div>
+        <div class="mia-msgs" id="miaMsgs"></div>
+        <div class="mia-chips"><button class="intent-chip" data-intent="practitioner">Find a Clinical
+                Space</button><button class="intent-chip" data-intent="institution">Staffing Help</button><button
+                class="intent-chip" data-intent="institution">Find a Facility</button></div>
+        <div class="mia-input-row"><input class="mia-input" id="miaTxt" placeholder="How can I help you today?"
+                type="text"><button class="mia-send" id="miaSend"><svg viewBox="0 0 24 24">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg></button></div>
+    </div>
+
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-box">
+            <button class="modal-close"
+                onclick="document.getElementById('bookingModal').classList.remove('open')">✕</button>
+            <div class="modal-title">Get Started</div>
+            <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:22px;">Tell us about your practice and
+                we'll set up the right plan for you.</p>
+            <div class="form-row"><label class="form-label">Professional License #</label><input class="form-input"
+                    placeholder="e.g. CPSO-123456" type="text"></div>
+            <div class="form-row"><label class="form-label">Your Specialty</label><select class="form-select">
+                    <option>Emergency Medicine</option>
+                    <option>Internal Medicine</option>
+                    <option>Surgery — General</option>
+                    <option>Registered Nurse</option>
+                    <option>Physical Therapy</option>
+                    <option>Psychiatry</option>
+                    <option>Other</option>
+                </select></div>
+            <div class="form-row"><label class="form-label">Contact Email</label><input class="form-input"
+                    placeholder="doctor@clinic.ca" type="email"></div>
+            <button class="modal-submit">Submit Request →</button>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/pro.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="provider">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScrubHub PRO — Healthcare Professional Portal</title>
+    <meta name="description"
+        content="Find verified practitioner housing, bookable clinical suites, and open staffing positions across the 401 Healthcare Corridor.">
+    <link rel="stylesheet" href="css/pro.css">
+    <style>
+        /* ===== PRE-LOADER ===== */
+        #globalLoader {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F5F8FF 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #globalLoader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-caduceus {
+            width: 140px;
+            height: 200px;
+            stroke: #1D6FD8;
+            stroke-width: 0.8;
+            fill: none;
+            perspective: 1200px;
+            transform-style: preserve-3d;
+            animation: caduceus-spin 2.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+            filter: drop-shadow(0 12px 24px rgba(29, 111, 216, 0.25));
+        }
+
+        .loader-caduceus path,
+        .loader-caduceus line,
+        .loader-caduceus circle {
+            stroke-dasharray: 400;
+            stroke-dashoffset: 400;
+            animation: caduceus-draw 1.8s ease-in-out forwards;
+        }
+
+        @keyframes caduceus-spin {
+            0% {
+                transform: rotateY(0deg) scale(0.9);
+            }
+
+            50% {
+                transform: rotateY(180deg) scale(1.05);
+                stroke: #2563EB;
+                stroke-width: 1.2;
+                filter: drop-shadow(0 20px 36px rgba(29, 111, 216, 0.45));
+            }
+
+            100% {
+                transform: rotateY(360deg) scale(0.9);
+            }
+        }
+
+        @keyframes caduceus-draw {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .loader-text {
+            margin-top: 36px;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 5px;
+            color: #0F172A;
+            text-transform: uppercase;
+            animation: pulse-text 2.6s ease-in-out infinite;
+        }
+
+        .loader-text span {
+            color: #1D6FD8;
+        }
+
+        @keyframes pulse-text {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+                text-shadow: 0 0 16px rgba(29, 111, 216, 0.3);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="globalLoader">
+        <svg class="loader-caduceus" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg">
+            <line x1="12" y1="2" x2="12" y2="34" />
+            <path d="M12,6 C8,3 2,4 0,1 C5,2 9,4 12,6" />
+            <path d="M12,9 C7,6 1,7 -1,4 C4,5 8,7 12,9" />
+            <path d="M12,6 C16,3 22,4 24,1 C19,2 15,4 12,6" />
+            <path d="M12,9 C17,6 23,7 25,4 C20,5 16,7 12,9" />
+            <circle cx="12" cy="2" r="2" />
+            <path d="M12,11 C6,14 6,19 12,22 C18,25 18,30 12,33" />
+            <path d="M12,11 C18,14 18,19 12,22 C6,25 6,30 12,33" />
+            <line x1="8" y1="18" x2="16" y2="18" />
+            <line x1="8" y1="26" x2="16" y2="26" />
+        </svg>
+        <div class="loader-text">Scrub<span>Hub</span> PRO</div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-brand">
+            <svg class="caduceus-logo" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg">
+                <line x1="12" y1="2" x2="12" y2="34" />
+                <path d="M12,6 C8,3 2,4 0,1 C5,2 9,4 12,6" />
+                <path d="M12,9 C7,6 1,7 -1,4 C4,5 8,7 12,9" />
+                <path d="M12,6 C16,3 22,4 24,1 C19,2 15,4 12,6" />
+                <path d="M12,9 C17,6 23,7 25,4 C20,5 16,7 12,9" />
+                <circle cx="12" cy="2" r="2" />
+                <path d="M12,11 C6,14 6,19 12,22 C18,25 18,30 12,33" />
+                <path d="M12,11 C18,14 18,19 12,22 C6,25 6,30 12,33" />
+                <line x1="8" y1="18" x2="16" y2="18" />
+                <line x1="8" y1="26" x2="16" y2="26" />
+            </svg>
+            <span class="brand-name">Scrub<span class="brand-blue">Hub</span></span>
+            <span class="brand-badge">PRO</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="housing.html" class="nav-link">Practitioner Housing</a></li>
+            <li><a href="clinical.html" class="nav-link">Clinical Suites</a></li>
+            <li><a href="staffing.html" class="nav-link">Staffing Opportunities</a></li>
+            <li><a href="map.html" class="nav-link">Facility Map</a></li>
+            <li><a href="pricing.html" class="nav-link">Membership Plans</a></li>
+        </ul>
+        <div class="nav-actions">
+
+            <button class="btn-mia" id="miaBtn"><span class="mia-dot"></span> Ask MIA</button>
+            <button class="btn-access" onclick="document.getElementById('bookingModal').classList.add('open')">Book a
+                Space</button>
+        </div>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="caduceus-watermark" aria-hidden="true">
+            <svg viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg">
+                <line x1="60" y1="5" x2="60" y2="195" stroke-width="0.5" />
+                <circle cx="60" cy="5" r="5" stroke-width="0.5" />
+                <path d="M60,22 C48,14 32,16 22,10" stroke-width="0.5" />
+                <path d="M60,26 C44,17 26,20 14,13" stroke-width="0.5" />
+                <path d="M60,30 C42,20 22,23 8,17" stroke-width="0.5" />
+                <path d="M60,34 C44,26 28,29 16,25" stroke-width="0.5" />
+                <path d="M60,38 C48,32 36,35 28,32" stroke-width="0.5" />
+                <path d="M60,22 C72,14 88,16 98,10" stroke-width="0.5" />
+                <path d="M60,26 C76,17 94,20 106,13" stroke-width="0.5" />
+                <path d="M60,30 C78,20 98,23 112,17" stroke-width="0.5" />
+                <path d="M60,34 C76,26 92,29 104,25" stroke-width="0.5" />
+                <path d="M60,38 C72,32 84,35 92,32" stroke-width="0.5" />
+                <path
+                    d="M60,44 C42,52 42,64 60,72 C78,80 78,92 60,100 C42,108 42,120 60,128 C78,136 78,148 60,156 C42,164 42,174 60,185"
+                    stroke-width="0.5" />
+                <path
+                    d="M60,44 C78,52 78,64 60,72 C42,80 42,92 60,100 C78,108 78,120 60,128 C42,136 42,148 60,156 C78,164 78,174 60,185"
+                    stroke-width="0.5" />
+                <line x1="48" y1="72" x2="72" y2="72" stroke-width="0.5" />
+                <line x1="48" y1="100" x2="72" y2="100" stroke-width="0.5" />
+                <line x1="48" y1="128" x2="72" y2="128" stroke-width="0.5" />
+                <line x1="48" y1="156" x2="72" y2="156" stroke-width="0.5" />
+            </svg>
+        </div>
+
+        <div class="hero-inner">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="live-indicator"></span>
+                    Serving the 401 Healthcare Corridor — Toronto to Waterloo
+                </div>
+                <h1 class="hero-h1">Healthcare<br><em>Professional</em><br>Portal.</h1>
+                <p class="hero-p">Find practitioner housing, book a clinical suite, or explore open staffing positions
+                    across the 401 Corridor — all available 24/7.</p>
+
+                <div class="hero-corridor">
+                    <span class="corridor-label">COVERAGE</span>
+                    <div class="corridor-nodes">
+                        <span class="c-node">Toronto</span><span class="c-arrow">→</span>
+                        <span class="c-node">Mississauga</span><span class="c-arrow">→</span>
+                        <span class="c-node">Brampton</span><span class="c-arrow">→</span>
+                        <span class="c-node">Waterloo</span><span class="c-arrow">→</span>
+                        <span class="c-node">Kitchener</span><span class="c-arrow">→</span>
+                        <span class="c-node active">Guelph</span>
+                    </div>
+                </div>
+
+                <div class="hero-nav-cards">
+                    <a href="housing.html" class="hnc-card">
+                        <div class="hnc-icon">🏠</div>
+                        <div>
+                            <div class="hnc-title">Practitioner Housing</div>
+                            <div class="hnc-sub">Furnished units near hospitals</div>
+                        </div>
+                    </a>
+                    <a href="clinical.html" class="hnc-card">
+                        <div class="hnc-icon">🏥</div>
+                        <div>
+                            <div class="hnc-title">Clinical Suites</div>
+                            <div class="hnc-sub">Book by the half-day</div>
+                        </div>
+                    </a>
+                    <a href="staffing.html" class="hnc-card">
+                        <div class="hnc-icon">👩‍⚕️</div>
+                        <div>
+                            <div class="hnc-title">Staffing</div>
+                            <div class="hnc-sub">Locum &amp; contract roles</div>
+                        </div>
+                    </a>
+                    <a href="map.html" class="hnc-card">
+                        <div class="hnc-icon">🗺️</div>
+                        <div>
+                            <div class="hnc-title">Facility Map</div>
+                            <div class="hnc-sub">500+ clinics &amp; hospitals</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+
+            <div class="hero-panel">
+                <div class="panel-header">
+                    <span class="panel-title">Platform Overview</span>
+                    <span class="panel-status">● Live</span>
+                </div>
+                <div class="stat-grid">
+                    <div class="stat-cell">
+                        <div class="stat-val" id="statRentals">284</div>
+                        <div class="stat-label">Active Rentals</div>
+                        <div class="stat-delta">↑ 12% this month</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-val" id="statClinical">47</div>
+                        <div class="stat-label">Clinical Suites</div>
+                        <div class="stat-delta">↑ 8% this month</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-val">1,247</div>
+                        <div class="stat-label">Staff Placed</div>
+                        <div class="stat-delta">↑ 31% this year</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-val critical" id="statUrgent">12</div>
+                        <div class="stat-label">Urgent Openings</div>
+                        <div class="stat-delta" style="color:var(--error)">▲ Needs Filling</div>
+                    </div>
+                </div>
+                <div class="log-panel">
+                    <div class="log-header">
+                        <span class="log-title">Recent Activity</span>
+                        <span class="log-streaming">Live</span>
+                    </div>
+                    <div class="log-feed" id="logFeed"></div>
+                </div>
+            </div>
+        </div><!-- /.hero-inner -->
+    </section>
+
+    <footer>
+        <div class="footer-brand">Scrub<span>Hub</span> PRO</div>
+        <div class="footer-legal">PIPEDA COMPLIANT · PHIPA COMPLIANT · © 2026 SCRUBHUB INC.</div>
+    </footer>
+
+    <button class="mia-fab" id="miaFab" aria-label="Chat with MIA">
+        <svg viewBox="0 0 24 24">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        <span class="mia-notif">3</span>
+    </button>
+    <div class="mia-panel" id="miaPanel">
+        <div class="mia-header">
+            <div class="mia-head-info">
+                <div class="mia-avatar">M</div>
+                <div>
+                    <div class="mia-name">MIA — Medical Assistant</div>
+                    <div class="mia-status">● Available</div>
+                </div>
+            </div><button class="mia-close" id="miaClose">✕</button>
+        </div>
+        <div class="mia-msgs" id="miaMsgs"></div>
+        <div class="mia-chips"><button class="intent-chip" data-intent="practitioner">Find a Clinical
+                Space</button><button class="intent-chip" data-intent="institution">Staffing Help</button><button
+                class="intent-chip" data-intent="institution">Find a Facility</button></div>
+        <div class="mia-input-row"><input class="mia-input" id="miaTxt" placeholder="How can I help you today?"
+                type="text"><button class="mia-send" id="miaSend"><svg viewBox="0 0 24 24">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg></button></div>
+    </div>
+
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-box">
+            <button class="modal-close"
+                onclick="document.getElementById('bookingModal').classList.remove('open')">✕</button>
+            <div class="modal-title">Book a Space or Shift</div>
+            <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:22px;">Fill in your details and we'll
+                confirm within one business day.</p>
+            <div class="form-row"><label class="form-label">Professional License #</label><input class="form-input"
+                    placeholder="e.g. CPSO-123456" type="text"></div>
+            <div class="form-row"><label class="form-label">Your Specialty</label><select class="form-select">
+                    <option>Emergency Medicine</option>
+                    <option>Internal Medicine</option>
+                    <option>Surgery — General</option>
+                    <option>Registered Nurse</option>
+                    <option>Physical Therapy</option>
+                    <option>Psychiatry</option>
+                    <option>Other</option>
+                </select></div>
+            <div class="form-row"><label class="form-label">Contact Email</label><input class="form-input"
+                    placeholder="doctor@clinic.ca" type="email"></div>
+            <button class="modal-submit">Submit Request →</button>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/pro.js"></script>
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('globalLoader');
+                if (loader) {
+                    loader.classList.add('hidden');
+                    setTimeout(() => loader.remove(), 850);
+                }
+            }, 1800); // Wait bit after load to let animation play
+        });
+    </script>
+</body>
+
+</html>
