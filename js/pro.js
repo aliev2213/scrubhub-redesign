@@ -68,6 +68,10 @@ function injectListingMapModal() {
       </div>
     </div>`;
     document.body.appendChild(el);
+    // Click outside modal box to close
+    document.getElementById('listingMapModal').addEventListener('click', function(e) {
+        if (e.target === this) this.classList.remove('open');
+    });
 }
 
 let _listingMap = null;
@@ -97,7 +101,7 @@ window.openListingMap = function (idx) {
             <span style="color:var(--primary);font-weight:600;">${f.km.toFixed(1)} km</span>
         </div>`).join('');
 
-    // Map
+    // Map — wait for modal to be fully visible before init
     setTimeout(() => {
         if (_listingMap) { _listingMap.remove(); _listingMap = null; }
         if (typeof L === 'undefined') {
@@ -108,12 +112,16 @@ window.openListingMap = function (idx) {
         } else {
             _buildListingMap(r, sorted);
         }
-    }, 50);
+    }, 120);
 };
 
 function _buildListingMap(r, nearbyFacilities) {
-    _listingMap = L.map('listingMap', { center: r.coords, zoom: 13 });
+    // Center tightly on the listing at zoom 14 — don't zoom out to fit all facilities
+    _listingMap = L.map('listingMap', { center: r.coords, zoom: 14 });
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 18 }).addTo(_listingMap);
+
+    // Force Leaflet to recalculate container size (fixes tiles rendering off-screen)
+    _listingMap.invalidateSize();
 
     // Property pin (blue house icon)
     const houseIcon = L.divIcon({ html: '<div style="background:#1D6FD8;color:#fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 2px 8px rgba(29,111,216,0.4);">🏠</div>', className: '', iconAnchor: [14, 14] });
@@ -130,9 +138,8 @@ function _buildListingMap(r, nearbyFacilities) {
         L.polyline([r.coords, f.coords], { color, weight: 1.5, dashArray: '5 6', opacity: 0.45 }).addTo(_listingMap);
     });
 
-    // Fit map to show all markers
-    const allCoords = [r.coords, ...nearbyFacilities.map(f => f.coords)];
-    _listingMap.fitBounds(allCoords, { padding: [40, 40], maxZoom: 14 });
+    // Keep view centered on listing; don't fitBounds (that zooms out too far)
+    _listingMap.setView(r.coords, 14);
 }
 
 // ===== RESIDENTIAL LISTINGS =====
@@ -440,6 +447,7 @@ window.openBookingModal = (name) => {
 };
 document.addEventListener('click', (e) => {
     if (e.target.id === 'bookingModal') document.getElementById('bookingModal').classList.remove('open');
+    if (e.target.id === 'listingMapModal') document.getElementById('listingMapModal').classList.remove('open');
 });
 function populateBookingFacilities() {
     const sel = document.getElementById('facilitySelect');
